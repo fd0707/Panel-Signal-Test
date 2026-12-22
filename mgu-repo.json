@@ -6,7 +6,7 @@
       "kind": "app",
       "path": "apps/fdprobe",
       "title": "Panel Signal Test",
-      "description": "Parked check of BC and altitude field availability. No cluster output.",
+      "description": "60-second parked telemetry check. Read only, no cluster output.",
       "mguHmi": [
         "ID7"
       ],

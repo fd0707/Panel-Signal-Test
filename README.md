@@ -1,24 +1,26 @@
-# Panel Signal Test 0.1.1
+# Panel Signal Test 0.2.0
 
-G23 iDrive 7 için deneysel, orta ekranda çalışan bir sinyal testi. Kadrana görüntü çizmez, araç ayarı değiştirmez. BC tuşunu yeniden atamaz ve fabrika işlevini engellemez. Araçta ve BMW SDK ile denenmedi. Doğrudan yüklenebilir bir araç paketi değildir.
+G23 iDrive 7 orta ekranı için deneysel veri okuma testi. Yalnızca araç güvenli şekilde park edilmişken, vites P konumunda ve park freni çekiliyken kullanın. Test için aracı hareket ettirmeyin. Sürüş veya bakım kararı için aracın orijinal göstergelerini kullanın. Araç üzerinde 0.2.0 doğrulanmadı.
 
-## Deneysel rakım
-Sadece GPSData içindeki statusHeightGPSCAN alanından 32768 çıkarılır. Tek bir karşılaştırmada 32827 ham değerine karşılık 59 m görüldü. Birim ve sıfır noktası üretici tarafından doğrulanmadı. Farklı yüksekliklerde karşılaştırma gerekir. Beş saniye içinde güncellenmeyen, tam sayı olmayan veya −500 ile 9000 m görüntüleme sınırlarının dışında kalan değerler gizlenir. Diğer satırlar ham veridir. BC kısa basışları yalnızca test sayacı ile sayfa adını değiştirir.
+## Kullanım
 
-## Kurulum
-1. GitHub'da boş ve ayrı bir depo oluştur. Önerilen isim Panel-Signal-Test. Eski Bmw-G23 deposunu değiştirme. Özel depo kullanıyorsan MGU Store hesabının okuma izni gerekir.
-2. Arşivi bilgisayarda aç. Depo ana dizininde mgu-repo.json, apps ve kit olmalı. Kaynakları tek ZIP halinde yüklemek yeterli olmaz. Klasör yapısını koru.
-3. Kaynağı MGU Store > Settings > Sources bölümüne kullanıcı_adı/Panel-Signal-Test şeklinde ekle. Store listesini yenile. Panel Signal Test görünürse kaynağını kontrol et. Kurulum Store'un uyumlu SDK ve derleme araçlarına bağlı. Hata olursa mevcut kadranı silme.
-4. Aracı güvenli bir yerde durdur. P ve park freni devredeyken orta ekrandaki Panel Signal Test uygulamasını aç. Test 60 s seç. 5 saniye bekle. BC tuşuna birer saniye arayla iki kez kısaca bas. Uzun basış araçtaki yol bilgisayarını sıfırlayabilir. Alttaki otomatik far düğmesine dokunma.
-5. Gecis sayacını ve üç kaynak satırını süre dolmadan fotoğraflayıp Stop seç. Durum 60 saniye sonunda veya ekran gizlendiğinde temizlenir. Testten sonra uygulama tek başına kaldırılabilir.
+MGU Store içinde mevcut kaynağı yenileyin ve Panel Signal Test uygulamasını güncelleyin. 0.2.0 yazısını kontrol edin. Test 60 s ile başlayın. BC üst düğmesine kısa basmak yalnızca testteki sayacı ve sayfa adını ilerletir. Fabrika işlevi devam eder. Stop, sayfadan çıkış veya sürenin dolması okumayı durdurur. Uygulama kadrana yazmaz, otomatik başlamaz ve verileri dosyaya kaydetmez.
 
-## Okuma
-Gecis 2 ve Medya görülürse iki geçiş algılanmıştır. Önce serbest durum görülmesi gerekir. İlk basış yalnızca başlangıç durumunu kurabilir. Mesaj var / yukseklik yok, tanınan bir alan adı bulunamadığı anlamına gelir. Erişim yok abonelik hatasıdır. --- henüz mesaj alınmadığını belirtir. Değer adı ve ham sayı adaydır. Birim, ölçek, yükseklik referansı ve geçerlilik doğrulanmadan canlı kadrana bağlanmaz. Beş saniye yenilenmeyen örnek gizlenir. Bu test başka bir uygulamanın hangi kaynağı kullandığını kesinleştirmez.
+## Değerler
 
-GPS paketleri konum içerebilir. Test sadece yükseklik adayı isim ve sayısını geçici olarak tutar. Koordinat kaydı veya ağ aktarımı yapmaz. İzinler ve sinyal adları araç sürümüne göre değişebilir. Güvenlik ya da sürüş kararı için kullanma.
+- -- işareti, alanın okunamadığını veya değerin kabul edilmediğini gösterir. Hız ve devir dört, vites ve GPS beş saniye sonra silinir. Diğer alanlar test süresince son alınan değeri gösterir. Araç bazı değerleri yalnızca değişince gönderebilir.
+- GPSData.statusHeightGPSCAN eksi 32768 deneysel rakımdır. 32827 ve 59 m bir noktada eşleşti. 32833 ile 65 m hesaplanır. Kalibrasyon farklı konumlarda doğrulanmalı.
+- Yağ sıcaklığı motor yağıdır. Depo litre cinsindendir. Kapasite bilinmediğinden yüzde hesaplanmaz. Ortalama tüketim yalnızca BC1 birimi L/100 km olarak tanınırsa görünür.
+- Lastiklerde basınç birimi ham değerden tahmin edilir. PSI algılandığında sıcaklığın Fahrenheit olduğu varsayılır. Basınç okunamazsa sıcaklık da gizlenir. Bu tahminler hatalı olabilir. Orijinal TPMS ile karşılaştırın.
+- D1–D8, sürüş modu ve birim dönüşümleri örnek mesajlar üzerinden geliştirilmiştir. Araçtan gelen adlar ve birimler farklı olabilir. Vites numarası okunamazsa D görülebilir.
 
-## Yerel kontrol
-    python3 kit/tools/build.py fdprobe --preview-only
-    node test.cjs
+## Yerel test
 
-İkinci komut örnek sinyallerle çalışır. Gerçek araç doğrulaması yapmaz. Uygulama kodu apps/fdprobe altında. Ortak kit MIT lisanslıdır, bkz. kit/LICENSE ve kit/runtime/fonts. Arayüz adları için incelenen kaynaklar https://github.com/TheoneLT83/Cluster-apps ve https://github.com/james10424/idrive7-custom .
+Depo kökünde Python 3 ve Node ile çalıştırın.
+
+```sh
+python3 kit/tools/build.py fdprobe --preview-only
+PREVIEW=preview.png node test.cjs
+```
+
+Önizleme yapay veriler kullanır. Kurulum için mevcut kit ve MGU Store derleme ortamı gerekir. kit/LICENSE korunmalıdır.
