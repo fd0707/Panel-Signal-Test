@@ -28,6 +28,13 @@ function gear(x,selection){
 }
 module.exports=function(){
  const data=new Map();
+ let speedCount=0,speedAt=0,speedRaw=null;
+ function speedInfo(t,error){
+  if(!speedCount)return error?'Erisim hatasi':'Mesaj yok';
+  const age=t-speedAt;
+  const state=speedRaw===null?'Alan yok':speedRaw>25600?'Gecersiz':age>=4000?'Eski':'Guncel';
+  return state+'   Ham '+(speedRaw===null?'--':speedRaw)+'   '+Math.floor(age/1000)+' s   N '+speedCount;
+ }
  function read(k,t){
   const a=data.get(k);
   if(!a||t<a.time||t-a.time>=a.ttl)return null;
@@ -41,7 +48,7 @@ module.exports=function(){
   let x;
   switch(k){
    case 'statusCarSpeed2':
-    x=v.speedVehicleCentreOfGravity;put('speed',raw(x,65535)&&x<=400*64?Math.round(x/64):null,4000);break;
+    x=v.speedVehicleCentreOfGravity;speedCount++;speedAt=t;speedRaw=raw(x,65536)?x:null;put('speed',raw(x,65535)&&x<=400*64?Math.round(x/64):null,4000);break;
    case 'statusEngineSpeed2':
     x=v.actualValueRPMEngineCrankshaft;put('rpm',raw(x,65535)&&x<=40000?Math.round(x/4):null,4000);break;
    case 'statusEngineTemperature':
@@ -73,11 +80,22 @@ module.exports=function(){
  }
  function wheel(i,t){
   const w=wheels[i],p=read('p'+w,t),r=read('t'+w,t);
-  if(p==null||p<5||p>6000)return [null,null];
+  if(p==null||p<5||p>6000)return [null,r];
   const psi=p>60&&p<600;
   const bar=p/(psi?145.038:p>=600?1000:10);
-  const c=psi?(r-72)*5/9:r-40;
-  return [bar>=0.5&&bar<=6?bar.toFixed(1):null,r!==null&&c>=-40&&c<=150?Math.round(c):null];
+ 
+  return [bar>=0.5&&bar<=6?bar.toFixed(1):null,r];
  }
- return {feed,read,wheel};
+ function tyre(i,t,usePsi){
+  const p=read('p'+wheels[i],t),pair=wheel(i,t),r=pair[1];
+  const result={pressure:null,raw:r,estimate:null};
+  if(pair[0]==null)return result;
+  const psi=p>60&&p<600;
+  const bar=p/(psi?145.038:p>=600?1000:10);
+  result.pressure=usePsi?Math.round(bar*14.5038):pair[0];
+  // Candidate: direct Fahrenheit for PSI messages. Never infer from a display-unit toggle.
+  if(psi&&r!=null&&r<=248)result.estimate=Math.round((r-32)*5/9);
+  return result;
+ }
+ return {feed,read,wheel,speedInfo,tyre};
 };

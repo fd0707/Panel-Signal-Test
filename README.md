@@ -1,26 +1,29 @@
-# Panel Signal Test 0.2.0
+# Panel Sport 0.3.0
 
-G23 iDrive 7 orta ekranı için deneysel veri okuma testi. Yalnızca araç güvenli şekilde park edilmişken, vites P konumunda ve park freni çekiliyken kullanın. Test için aracı hareket ettirmeyin. Sürüş veya bakım kararı için aracın orijinal göstergelerini kullanın. Araç üzerinde 0.2.0 doğrulanmadı.
+BMW iDrive 7 orta ekranı için 60 saniyelik görsel prototip. Park freni çekili ve vites P konumunda, yalnızca park hâlinde deneyin. Sürüş sırasında kullanmayın. Direksiyon arkasındaki göstergeye yazmaz. Aracın fabrika göstergeleri ve TPMS uyarıları esas alınmalıdır. Araç üzerinde bu sürüm doğrulanmadı.
 
-## Kullanım
+## Mevcut fd0707/Panel-Signal-Test deposuna güncelleme
 
-MGU Store içinde mevcut kaynağı yenileyin ve Panel Signal Test uygulamasını güncelleyin. 0.2.0 yazısını kontrol edin. Test 60 s ile başlayın. BC üst düğmesine kısa basmak yalnızca testteki sayacı ve sayfa adını ilerletir. Fabrika işlevi devam eder. Stop, sayfadan çıkış veya sürenin dolması okumayı durdurur. Uygulama kadrana yazmaz, otomatik başlamaz ve verileri dosyaya kaydetmez.
+0.2.0 üzerine doğrudan uygulanır. ZIP'i açıp içindeki apps, mgu-repo.json, README.md ve test.cjs öğelerini mevcut main dalının köküne birlikte sürükleyin. Mevcut kit klasörünü koruyun. ZIP ya da kapsayıcı klasör yüklemeyin. Commit changes sonrasında MGU Store'da aynı kaynağı yenileyin. Uygulama kimliği fdprobe değişmedi. Panel Sport veya eski adı Panel Signal Test altında sürümün 0.3.0 olduğunu kontrol edin. Bu arşiv kaynak güncellemesidir. MGU Store derleme ortamına ve mevcut kit dosyalarına ihtiyaç duyar.
 
-## Değerler
+## Çalıştırma
 
-- -- işareti, alanın okunamadığını veya değerin kabul edilmediğini gösterir. Hız ve devir dört, vites ve GPS beş saniye sonra silinir. Diğer alanlar test süresince son alınan değeri gösterir. Araç bazı değerleri yalnızca değişince gönderebilir.
-- GPSData.statusHeightGPSCAN eksi 32768 deneysel rakımdır. 32827 ve 59 m bir noktada eşleşti. 32833 ile 65 m hesaplanır. Kalibrasyon farklı konumlarda doğrulanmalı.
-- Yağ sıcaklığı motor yağıdır. Depo litre cinsindendir. Kapasite bilinmediğinden yüzde hesaplanmaz. Ortalama tüketim yalnızca BC1 birimi L/100 km olarak tanınırsa görünür.
-- Lastiklerde basınç birimi ham değerden tahmin edilir. PSI algılandığında sıcaklığın Fahrenheit olduğu varsayılır. Basınç okunamazsa sıcaklık da gizlenir. Bu tahminler hatalı olabilir. Orijinal TPMS ile karşılaştırın.
-- D1–D8, sürüş modu ve birim dönüşümleri örnek mesajlar üzerinden geliştirilmiştir. Araçtan gelen adlar ve birimler farklı olabilir. Vites numarası okunamazsa D görülebilir.
+Baslat 60 s seçilince veri abonelikleri açılır. BC kısa basış veya Sayfa düğmesi Sürüş → Lastikler → Yol bilgisi sırasını izler. BC fabrika işlevi devam eder. PSI / bar düğmesi birimi değiştirip lastik sayfasını açar. Durdur, süre sonu veya sayfadan çıkış veri okumayı sonlandırır. Hız verisi iki saniyede bir tekrar istenir. Yeni hız ve devir dört saniye, GPS ve vites beş saniye içinde gelmezse değer gizlenir. Diğer değerler test sırasında son alınan örnektir. Saat, kitin saat dilimi yoksa UTC+3 kabul eder.
 
-## Yerel test
+## Sınırlamalar
+
+- Deneysel rakım GPSData.statusHeightGPSCAN eksi 32768 olarak hesaplanır.
+- Basınç birimi ham değerin aralığından tahmin edilir. PSI mesajında sıcaklık alanının doğrudan Fahrenheit olabileceği varsayımı yaklaşık değer (~) olarak gösterilir. Birim doğrulanmadı. Diğer durumlarda yalnızca ham sayı gösterilir. Alt satır sırası ön sol, ön sağ, arka sol, arka sağ. Basınç hedefi sabitlenmez ve güvenlik uyarısı üretilmez.
+- Araçtan gerçek navigasyon görüntüsü alınmaz. Bu sürümde gösterge paneline aktarma veya video yoktur. Yerel önizlemeler tamamen örnek mesajlarla üretilir. Özellikle sıcaklık örnekleri sentetiktir.
+- kit ve yazı tipi lisanslarını koruyun. Görsel ve yazılımın ticari dağıtım hakları ayrıca değerlendirilmelidir.
+
+## Yerel kontrol
 
 Depo kökünde Python 3 ve Node ile çalıştırın.
 
 ```sh
 python3 kit/tools/build.py fdprobe --preview-only
-PREVIEW=preview.png node test.cjs
+PREVIEW=panel- node test.cjs
 ```
 
-Önizleme yapay veriler kullanır. Kurulum için mevcut kit ve MGU Store derleme ortamı gerekir. kit/LICENSE korunmalıdır.
+Test, kitin çizim kaydını yazılım ortamında oynatır. BMW SDK derlemesi ve gerçek araç testi ayrıca gerekir.

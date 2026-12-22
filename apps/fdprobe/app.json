@@ -1,8 +1,8 @@
 {
   "id": "fdprobe",
-  "title": "Panel Signal Test",
-  "description": "60-second parked telemetry check. Read only, no cluster output.",
-  "version": "0.2.0",
+  "title": "Panel Sport",
+  "description": "Parked dashboard preview on the center display. BC pages, trip and tires. No cluster output.",
+  "version": "0.3.0",
   "vendor": "custom",
   "loggingId": "FDPS",
   "iconGlyph": "PS",
@@ -55,15 +55,23 @@
     {
       "name": "MAIN",
       "kind": "canvas",
-      "title": "Panel Signal Test",
+      "title": "Panel Sport",
       "buttons": [
         [
           "BTN_START",
-          "Test 60 s"
+          "Baslat 60 s"
+        ],
+        [
+          "BTN_NEXT",
+          "Sayfa"
+        ],
+        [
+          "BTN_UNIT",
+          "PSI / bar"
         ],
         [
           "BTN_STOP",
-          "Stop"
+          "Durdur"
         ]
       ]
     }

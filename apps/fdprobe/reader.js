@@ -12,8 +12,9 @@ function height(o,depth){
 }
 function reader(){
   let down=null,previous=null,last=-Infinity;
-  const pages=['Harita','Lastikler','Medya','Yol bilgisi'];
+  const pages=['SURUS','LASTIKLER','YOL BILGISI'];
   const state={altitude:require("./altitude")(),count:0,page:pages[0],status:'Bekleniyor',sources:[{},{},{}]};
+  state.next=function(){state.count++;state.page=pages[(pages.indexOf(state.page)+1)%pages.length]};
   state.button=function(v,now){
     const n=v&&v.operationColumnStalks;
     if(!Number.isInteger(n)||n<0||n>=255){down=previous=null;state.status='Gecersiz';return}
@@ -23,7 +24,7 @@ function reader(){
     else{
       const duration=down===null?null:now-down;
       if(duration!==null&&duration>=35&&duration<600&&now-last>=220){
-        state.count++;state.page=pages[state.count%4];last=now;state.status='Kisa basildi';
+        state.next();last=now;state.status='Kisa basildi';
       }else state.status=duration===null?'Hazir':'Atlandi';
       down=null;
     }

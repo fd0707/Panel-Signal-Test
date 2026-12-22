@@ -5,8 +5,8 @@
       "id": "fdprobe",
       "kind": "app",
       "path": "apps/fdprobe",
-      "title": "Panel Signal Test",
-      "description": "60-second parked telemetry check. Read only, no cluster output.",
+      "title": "Panel Sport",
+      "description": "Parked dashboard preview on the center display. BC pages, trip and tires. No cluster output.",
       "mguHmi": [
         "ID7"
       ],
