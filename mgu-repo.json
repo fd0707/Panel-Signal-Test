@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "components": [
+    {
+      "id": "fdprobe",
+      "kind": "app",
+      "path": "apps/fdprobe",
+      "title": "Panel Signal Test",
+      "description": "Parked check of BC and altitude field availability. No cluster output.",
+      "mguHmi": [
+        "ID7"
+      ],
+      "build": {
+        "python": "kit/tools/build.py",
+        "args": [
+          "fdprobe"
+        ],
+        "sdk": "oap-sdk",
+        "shared": [
+          "kit",
+          "oap-sdk"
+        ],
+        "output": "dist/fdprobe@{version}.tgz",
+        "network": []
+      }
+    }
+  ]
+}

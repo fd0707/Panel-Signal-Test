@@ -1,0 +1,52 @@
+{
+  "id": "fdprobe",
+  "title": "Panel Signal Test",
+  "description": "Parked check of BC and altitude field availability. No cluster output.",
+  "version": "0.1.0",
+  "vendor": "custom",
+  "loggingId": "FDPS",
+  "iconGlyph": "PS",
+  "autostart": false,
+  "signals": {
+    "de.bmw.body.Light": {
+      "IndicatorSteeringColumn": "s",
+      "_optional": "BC"
+    },
+    "de.bmw.infotainment.navigation.positioning.Positioning": {
+      "_instances": "Main_Instance",
+      "_optional": "height field test",
+      "currentLocation": "s",
+      "rawPositionData": "s"
+    },
+    "de.bmw.infotainment.navigation.PositioningCAN": {
+      "_instances": "1",
+      "_optional": "height field test",
+      "statusGpsPosition": "s",
+      "statusGpsPositionExtension": "s"
+    },
+    "de.bmw.infotainment.GPSData": {
+      "_instances": "1",
+      "_optional": "height field test",
+      "GPSPositionCAN": "s",
+      "GPSPositionExtendedCAN": "s"
+    }
+  },
+  "screens": [
+    {
+      "name": "MAIN",
+      "kind": "canvas",
+      "title": "Panel Signal Test",
+      "buttons": [
+        [
+          "BTN_START",
+          "Test 60 s"
+        ],
+        [
+          "BTN_STOP",
+          "Stop"
+        ]
+      ]
+    }
+  ],
+  "settings": []
+}
