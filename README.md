@@ -1,6 +1,9 @@
-# Panel Signal Test 0.1.0
+# Panel Signal Test 0.1.1
 
 G23 iDrive 7 için deneysel, orta ekranda çalışan bir sinyal testi. Kadrana görüntü çizmez, araç ayarı değiştirmez. BC tuşunu yeniden atamaz ve fabrika işlevini engellemez. Araçta ve BMW SDK ile denenmedi. Doğrudan yüklenebilir bir araç paketi değildir.
+
+## Deneysel rakım
+Sadece GPSData içindeki statusHeightGPSCAN alanından 32768 çıkarılır. Tek bir karşılaştırmada 32827 ham değerine karşılık 59 m görüldü. Birim ve sıfır noktası üretici tarafından doğrulanmadı. Farklı yüksekliklerde karşılaştırma gerekir. Beş saniye içinde güncellenmeyen, tam sayı olmayan veya −500 ile 9000 m görüntüleme sınırlarının dışında kalan değerler gizlenir. Diğer satırlar ham veridir. BC kısa basışları yalnızca test sayacı ile sayfa adını değiştirir.
 
 ## Kurulum
 1. GitHub'da boş ve ayrı bir depo oluştur. Önerilen isim Panel-Signal-Test. Eski Bmw-G23 deposunu değiştirme. Özel depo kullanıyorsan MGU Store hesabının okuma izni gerekir.

@@ -38,18 +38,25 @@ mgu.run({
   ctx.loop('MAIN',2,()=>{
     const cv=ctx.canvas(1600,520).clear('#080f1d'),now=Date.now();
     const text=(s,x,y,size,color)=>cv.text(String(s),x,y,size,color||'#eef5ff',{literal:true,align:'left'});
-    text('PANEL    /    SINYAL TESTI',60,67,34,'#95cffa');
+    text('PANEL    /    SINYAL TESTI     0.1.1',60,67,32,'#95cffa');
+    const gps=state.altitude.get(now);
+    text('RAKIM  '+(gps?gps.metres:'--')+' m',815,69,42,'#65d8cf');
     text(end?Math.max(0,Math.ceil((end-now)/1000))+' s':'DURDU',1300,67,30);
     text('BC    '+state.status,60,153,35);text('Gecis    '+state.count,630,153,35);
     text(state.page,1100,153,35,'#65d8cf');
     state.sources.forEach((row,i)=>{
       const y=239+67*i;
       text(['Navigasyon','Konum alicisi','GPSData'][i],60,y,30,'#95cffa');
+      if(i===2){
+        text('statusHeightGPSCAN',445,y,28);
+        text(gps?'Ham  '+gps.value:row.failed?'Erisim yok':row.received?'Guncel veri yok':'---',1170,y,27,'#ffcf96');
+        return;
+      }
       const fresh=row.sample&&now-row.time<5000;
       text(fresh?row.sample.key.slice(0,34):row.received?(now-row.received<5000?'Mesaj var / yukseklik yok':'Veri eski'):row.failed?'Erisim yok':'---',445,y,28);
       if(fresh)text(String(row.sample.value).slice(0,14),1240,y,27,'#ffcf96');
     });
-    text(end?'Ham degerler metre olarak dogrulanmadi. BC tusuna kisa basin.':'Sadece park halinde Test 60 s secin. Kadrana yazmaz.',60,463,26,'#a6b6cd');
+    text(end?'Deneysel rakim  /  GPSData - 32768     |     BC tusuna kisa basin.':'Sadece park halinde Test 60 s secin. Kadrana yazmaz.',60,463,26,'#a6b6cd');
     return ui.image('MAIN_GFX',cv);
   });
  }

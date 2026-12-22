@@ -13,7 +13,7 @@ function height(o,depth){
 function reader(){
   let down=null,previous=null,last=-Infinity;
   const pages=['Harita','Lastikler','Medya','Yol bilgisi'];
-  const state={count:0,page:pages[0],status:'Bekleniyor',sources:[{},{},{}]};
+  const state={altitude:require("./altitude")(),count:0,page:pages[0],status:'Bekleniyor',sources:[{},{},{}]};
   state.button=function(v,now){
     const n=v&&v.operationColumnStalks;
     if(!Number.isInteger(n)||n<0||n>=255){down=previous=null;state.status='Gecersiz';return}
@@ -31,6 +31,7 @@ function reader(){
   };
   state.position=function(i,v,now){
     const row=state.sources[i];row.received=now;
+    if(i===2){state.altitude.feed(v,now);return}
     const h=height(v,0);
     if(h){row.sample=h;row.time=now}
   };
