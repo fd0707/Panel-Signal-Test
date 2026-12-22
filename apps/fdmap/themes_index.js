@@ -1,0 +1,1 @@
+module.exports = {"themes": [{"id": "panel-panorama", "name": "Panel Panorama", "module": "panel_panorama", "palettes": ["normal"]}, {"id": "panel-full", "name": "Panel Full View", "module": "panel_full", "palettes": ["normal"]}], "fonts": ["sans"]};

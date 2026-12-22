@@ -23,6 +23,33 @@
         "output": "dist/fdprobe@{version}.tgz",
         "network": []
       }
+    },
+    {
+      "id": "fdmap",
+      "kind": "app",
+      "path": "apps/fdmap",
+      "title": "Panel Sport Map",
+      "description": "Instrument cluster map preview for iDrive 7. Based on idv7lol 0.2.36.",
+      "mguHmi": [
+        "ID7"
+      ],
+      "requires": {
+        "cluster-render": "0.8.15",
+        "mgu-deploy": "0.8.27"
+      },
+      "build": {
+        "python": "kit/tools/build.py",
+        "args": [
+          "fdmap"
+        ],
+        "sdk": "oap-sdk",
+        "shared": [
+          "kit",
+          "oap-sdk"
+        ],
+        "output": "dist/fdmap@{version}.tgz",
+        "network": []
+      }
     }
   ]
 }
